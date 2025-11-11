@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Migrantes por Rubria Rocha de Luna</title>
+    <!-- Metadatos y créditos -->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            overflow: hidden;
+        }
+        .bg {
+            /* ruta relativa a la carpeta images */
+            background-image: url("images/mapa.png");
+            height: 100%;
+            width: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 40px;
+            color: black;
+            z-index: 10;
+            background: rgba(255,255,255,0.6);
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        .moving-image {
+            position: absolute;
+            width: 50px;
+            height: auto;
+            transition: transform 2s;
+            z-index: 20;
+            left: 20px; /* posición inicial visible */
+            top: 80px;
+        }
+        .message {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            max-width: 50%;
+            max-height: 50%;
+            font-size: 20px;
+            color: black;
+            z-index: 10;
+            overflow: hidden;
+            background: rgba(255,255,255,0.7);
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg" onclick="changeMessage(); moveImage();">
+        <div class="title">Migrantes</div>
+
+        <!-- imagen movible: ruta relativa a /images/ -->
+        <img src="images/migranteimg1.png" alt="Imagen Movible 1" class="moving-image" id="movingImage1">
+
+        <!-- contenedor para mostrar mensajes (importante tener id="message") -->
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const movingImage = document.getElementById('movingImage1');
+        const messageBox = document.getElementById('message');
+
+        const messages = [
+            "Mujeres centroamericanas a diario desafían travesías por México hacia Estados Unidos...",
+            "El presidente de EUA, Joe Biden, anunció el cierre temporal de la frontera con México...",
+            "Originario de Haití, llegó a México en 2019. Dejó el sueño americano por el mexicano...",
+            "México: se multiplican los accidentes de migrantes en los trenes",
+            "En el mes de diciembre de 2023 ...",
+            "Esta mañana el presidente López Obrador confirmó que México colaborará con aviones...",
+            "México Migración: Aseguran en 5 meses a más de 1 millón 393 mil migrantes...",
+            "Más de 800 migrantes reciben atención médica en Torreón y Gómez Palacio...",
+            "Migrantes que fueron secuestrados estarían siendo marcados en México...",
+            "¿Cuántos migrantes están encarcelados en México? No existe una cifra certera..."
+        ];
+
+        // Safety: si no existe el elemento, evitamos que el script rompa
+        function safeMoveImage(x, y) {
+            if (!movingImage) return;
+            movingImage.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function moveImage() {
+            if (!movingImage) return;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const rangeX = window.innerWidth / 4;
+            const rangeY = window.innerHeight / 2;
+
+            const positionX = centerX + (Math.random() * rangeX - rangeX / 2);
+            const positionY = centerY - (Math.random() * rangeY);
+
+            // usamos safeMoveImage
+            safeMoveImage(positionX, positionY);
+        }
+
+        function changeMessage() {
+            if (!messageBox) return;
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            messageBox.textContent = messages[randomIndex];
+        }
+
+        // Iniciar
+        changeMessage();
+        moveImage();
+        setInterval(() => {
+            moveImage();
+            changeMessage();
+        }, 15000);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
